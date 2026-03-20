@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <p class="brand-title">PixelForge</p>
+          <p class="brand-sub">Premium Studio</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="zoom-pack" aria-label="Zoom controls">
+          <button id="zoom-out" class="icon-btn" aria-label="Zoom out">-</button>
+          <input type="range" id="zoom-range" min="25" max="300" value="100">
+          <button id="zoom-in" class="icon-btn" aria-label="Zoom in">+</button>
+          <span class="zoom-value" data-zoom-value>100%</span>
+        </div>
+
+        <label class="btn upload">
+          <span>Choose Image</span>
+          <input type="file" id="img-file" accept="image/*">
+        </label>
+
+        <button id="reset" class="btn ghost">Reset</button>
+        <button id="download" class="btn primary">Export</button>
+      </div>
+    </header>
+
+    <main class="editor-layout">
+      <section class="canvas-panel card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-title">Canvas</p>
+            <p class="panel-sub">Scroll or use the slider to zoom</p>
+          </div>
+          <div class="badge">Live Preview</div>
+        </div>
+        <div class="canvas-wrapper" id="canvas-wrapper">
+          <canvas id="img-canvas" aria-label="Image preview canvas"></canvas>
+        </div>
+      </section>
+
+      <aside class="sidebar card">
+        <p class="panel-title">Filters</p>
+        <div class="filters"></div>
+
+        <p class="preset-title">Presets</p>
+        <div class="Presets"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
